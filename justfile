@@ -4,7 +4,8 @@
 alias b := build
 alias t := test
 alias f := format
-alias l := lint
+alias l := format-check
+alias lint := format-check
 alias c := clean
 
 # Default recipe
@@ -15,13 +16,19 @@ default:
 
 # Compile the project
 build:
-    gleam build --target erlang
-    gleam build --target javascript
+    trellis run build --target all
 
 # Run tests
 test:
-    gleam test --target erlang
-    gleam test --target javascript
+    trellis run test --target all
+
+# Type-check both targets
+check:
+    trellis run check --target all
+
+# Generate Gleam API documentation
+docs:
+    trellis run docs
 
 # Run shared contracts in a real browser (install Chromium first)
 test-browser:
@@ -29,18 +36,18 @@ test-browser:
 
 # Format code
 format:
-    gleam format
+    trellis run format
 
 # Check formatting
-lint:
-    gleam format --check
+format-check:
+    trellis run format --check
 
 # Remove build artifacts
 clean:
     rm -rf build
 
 # Full validation workflow
-ci: lint test build test-browser
+ci: format-check check test build test-browser
 
 alias pr := ci
 

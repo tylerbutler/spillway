@@ -127,24 +127,41 @@ Spillway does not import those APIs.
 
 ## Develop
 
-The checked-in tool configuration uses Gleam 1.16, Erlang, Node 24, and pnpm 12.
-Gleam defaults to Erlang; select JavaScript with `--target javascript`.
-Both builds use the same public APIs and wire contracts.
+Install [mise](https://mise.jdx.dev/) and activate it in your shell. The
+checked-in `mise.toml` manages Gleam 1.16, Erlang, Node 24, pnpm 12,
+just 1.59.0, and the native Trellis 1.8.0 binary.
 
 ```sh
-gleam test --target erlang
-gleam test --target javascript
+mise install
 pnpm install --frozen-lockfile
 pnpm exec playwright install chromium
-pnpm run test:browser
+just ci
 ```
 
-`just build` builds both targets. `just test` runs both test suites.
-`just ci` checks formatting, tests, both builds, and real-browser contracts.
+Without shell activation, prefix commands with `mise exec --`, for example
+`mise exec -- just ci`. Run `just` to list recipes.
+
+| Task | Command |
+| --- | --- |
+| Build both targets | `just build` |
+| Test both targets | `just test` |
+| Type-check both targets | `just check` |
+| Format Gleam code | `just format` |
+| Check formatting without changing files | `just format-check` (also `just lint`) |
+| Generate Gleam API documentation | `just docs` |
+| Run all validation, including browser contracts | `just ci` (also `just pr`) |
+
+These Gleam tasks use Trellis's built-in `run` commands. Trellis discovers
+the root package automatically; no workspace configuration is needed.
+Gleam defaults to Erlang; build, test, and check explicitly run both Erlang
+and JavaScript. Both targets use the same public APIs and wire contracts.
+`just ci` checks formatting without modifying it, type-checks, tests, builds,
+and runs real-browser contracts.
 The browser check imports all public modules as ES modules without Node
 polyfills. CI installs Chromium's system dependencies with Playwright.
 
-Use `pnpm run dev` or `pnpm run build` for the documentation site.
+Use `just site-dev` or `just site-build` for the Astro documentation site;
+`just docs` generates Gleam API documentation instead.
 Generate the protocol schema with
 `gleam run --target erlang -m schema_cli` or the JavaScript target.
 JavaScript uses safe integers through `2^53 - 1`; do not rely on Erlang's
