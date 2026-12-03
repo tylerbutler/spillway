@@ -21,6 +21,9 @@ Spillway depends on `gleam_stdlib`, `gleam_json`, Signet, and Windsock.
 Signet supplies identity types, scopes, and claim validation. Windsock supplies
 Socket.IO event framing. Spillway pins both Git dependencies to commits.
 
+Spillway uses Trellis's `git_only` publishing lifecycle: changelogs, versioning,
+and Git tags/releases remain available, but releases do not publish to Hex.
+
 ## Sequence operations
 
 Import domain modules and use their constructors. Sequence assignment returns
@@ -152,7 +155,7 @@ Without shell activation, prefix commands with `mise exec --`, for example
 | Run all validation, including browser contracts | `just ci` (also `just pr`) |
 
 These Gleam tasks use Trellis's built-in `run` commands. Trellis discovers
-the root package automatically; no workspace configuration is needed.
+the root package automatically; `gleam.toml` sets its `git_only` lifecycle.
 Gleam defaults to Erlang; build, test, and check explicitly run both Erlang
 and JavaScript. Both targets use the same public APIs and wire contracts.
 Tests use [Unitest](https://hexdocs.pm/unitest/) with native Gleam assertions.

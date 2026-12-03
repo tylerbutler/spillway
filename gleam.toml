@@ -5,6 +5,9 @@ licences = ["MIT"]
 repository = { type = "github", user = "tylerbutler", repo = "spillway" }
 gleam = ">= 1.14.0"
 
+[tools.trellis.publish.lifecycle]
+default = "git_only"
+
 [dependencies]
 gleam_stdlib = ">= 0.71.0 and < 2.0.0"
 gleam_json = ">= 3.0.0 and < 4.0.0"
