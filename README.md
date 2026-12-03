@@ -155,6 +155,7 @@ These Gleam tasks use Trellis's built-in `run` commands. Trellis discovers
 the root package automatically; no workspace configuration is needed.
 Gleam defaults to Erlang; build, test, and check explicitly run both Erlang
 and JavaScript. Both targets use the same public APIs and wire contracts.
+Tests use [Unitest](https://hexdocs.pm/unitest/) with native Gleam assertions.
 `just ci` checks formatting without modifying it, type-checks, tests, builds,
 and runs real-browser contracts.
 The browser check imports all public modules as ES modules without Node

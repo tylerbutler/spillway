@@ -4,44 +4,41 @@ import gleam/option.{type Option, None, Some}
 import protocol_checks
 import spillway/rest
 import spillway/types
-import startest/expect
 
 pub fn base_url_omits_default_http_port_test() {
-  rest.base_url("http", "example.test", 80)
-  |> expect.to_equal("http://example.test")
+  assert rest.base_url("http", "example.test", 80) == "http://example.test"
 }
 
 pub fn base_url_omits_default_https_port_test() {
-  rest.base_url("https", "example.test", 443)
-  |> expect.to_equal("https://example.test")
+  assert { rest.base_url("https", "example.test", 443) }
+    == "https://example.test"
 }
 
 pub fn base_url_keeps_non_default_port_test() {
-  rest.base_url("http", "localhost", 4000)
-  |> expect.to_equal("http://localhost:4000")
+  assert rest.base_url("http", "localhost", 4000) == "http://localhost:4000"
 }
 
 pub fn object_urls_test() {
-  rest.blob_url("http://localhost:4000", "tenant1", "abc123")
-  |> expect.to_equal("http://localhost:4000/repos/tenant1/git/blobs/abc123")
-  rest.tree_url("http://localhost:4000", "tenant1", "abc123")
-  |> expect.to_equal("http://localhost:4000/repos/tenant1/git/trees/abc123")
-  rest.commit_url("http://localhost:4000", "tenant1", "abc123")
-  |> expect.to_equal("http://localhost:4000/repos/tenant1/git/commits/abc123")
+  assert { rest.blob_url("http://localhost:4000", "tenant1", "abc123") }
+    == "http://localhost:4000/repos/tenant1/git/blobs/abc123"
+  assert { rest.tree_url("http://localhost:4000", "tenant1", "abc123") }
+    == "http://localhost:4000/repos/tenant1/git/trees/abc123"
+  assert { rest.commit_url("http://localhost:4000", "tenant1", "abc123") }
+    == "http://localhost:4000/repos/tenant1/git/commits/abc123"
 }
 
 pub fn ref_url_strips_refs_prefix_test() {
-  rest.ref_url("http://localhost:4000", "tenant1", "refs/heads/main")
-  |> expect.to_equal("http://localhost:4000/repos/tenant1/git/refs/heads/main")
+  assert { rest.ref_url("http://localhost:4000", "tenant1", "refs/heads/main") }
+    == "http://localhost:4000/repos/tenant1/git/refs/heads/main"
 }
 
 pub fn ref_url_keeps_path_without_refs_prefix_test() {
-  rest.ref_url("http://localhost:4000", "tenant1", "heads/main")
-  |> expect.to_equal("http://localhost:4000/repos/tenant1/git/refs/heads/main")
+  assert { rest.ref_url("http://localhost:4000", "tenant1", "heads/main") }
+    == "http://localhost:4000/repos/tenant1/git/refs/heads/main"
 }
 
 pub fn build_ref_path_test() {
-  rest.build_ref_path(["heads", "main"]) |> expect.to_equal("refs/heads/main")
+  assert rest.build_ref_path(["heads", "main"]) == "refs/heads/main"
 }
 
 pub fn tree_response_test() {
@@ -90,17 +87,19 @@ pub fn session_info_test() {
   |> protocol_checks.assert_json(
     "{\"ordererUrl\":\"http://localhost:4000/socket\",\"historianUrl\":\"http://localhost:4000/repos/t\",\"deltaStreamUrl\":\"http://localhost:4000/deltas/t/d\",\"isSessionAlive\":true,\"isSessionActive\":true}",
   )
-  rest.session_info("http://localhost:4000", "t", "d", False)
-  |> json.to_string
-  |> json.parse(decode.at(["isSessionActive"], decode.bool))
-  |> expect.to_equal(Ok(False))
+  assert {
+      rest.session_info("http://localhost:4000", "t", "d", False)
+      |> json.to_string
+      |> json.parse(decode.at(["isSessionActive"], decode.bool))
+    }
+    == Ok(False)
 }
 
 pub fn delta_data_rules_test() {
-  rest.requires_data_field("join") |> expect.to_equal(True)
-  rest.requires_data_field("leave") |> expect.to_equal(True)
-  rest.requires_data_field("op") |> expect.to_equal(False)
-  rest.requires_data_field("summarize") |> expect.to_equal(False)
+  assert rest.requires_data_field("join") == True
+  assert rest.requires_data_field("leave") == True
+  assert rest.requires_data_field("op") == False
+  assert rest.requires_data_field("summarize") == False
 }
 
 pub fn delta_operation_omits_data_test() {

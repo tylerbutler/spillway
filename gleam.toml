@@ -12,4 +12,4 @@ signet = { git = "https://github.com/tylerbutler/signet", ref = "367643f8e95c075
 windsock = { git = "https://github.com/tylerbutler/windsock", ref = "a0745584f6291ac00e7f59dbd47ad90b25774bd6" }
 
 [dev-dependencies]
-startest = ">= 0.8.0 and < 1.0.0"
+unitest = ">= 1.6.1 and < 2.0.0"
