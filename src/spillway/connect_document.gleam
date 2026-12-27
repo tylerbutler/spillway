@@ -8,7 +8,7 @@ import gleam/dynamic/decode.{type Decoder}
 import gleam/list
 import gleam/option.{type Option, None, Some}
 import gleam/result
-import signet/types as token
+import signet_fluid/types as token
 import spillway/types.{type ConnectionMode, ReadMode, WriteMode}
 
 pub type ConnectRequest {

@@ -119,12 +119,12 @@ Pass `request.mode` and typed Signet scopes to
 `connect_document.validate_mode_scope`. Use `types.scope_decoder()` to decode
 known scope strings; unknown scopes fail decoding.
 
-Import `signet/claims` for tenant, document, expiration, and permission checks.
-Use `signet/types.DocRead` and `signet/types.DocWrite` rather than strings.
+Import `signet_fluid/claims` for tenant, document, expiration, and permission checks.
+Use `signet_fluid/types.DocRead` and `signet_fluid/types.DocWrite` rather than strings.
 These checks do not verify token signatures. Your application must verify
 signatures before trusting claims.
 
-The pure `signet/claims` module works in browsers. Signet's separate token
+The pure `signet_fluid/claims` module works in browsers. Signet's separate token
 signing and signature-verification APIs use Node crypto on JavaScript;
 Spillway does not import those APIs.
 
@@ -183,9 +183,9 @@ Valid Fluid wire messages retain their field names and shapes.
 | Root sequencing, validation, nack, summary, and session forwarding functions | Import the corresponding `spillway/*` module |
 | `SequenceOk` / `SequenceError` result variants | `Ok(SequenceAssignment(...))` / `Error(reason)` |
 | `spillway.write_mode()` and other constructor wrappers | `types.WriteMode`, `nack.ThrottlingError`, `summary.SummaryBlob(...)`, etc. |
-| Root `jwt_validate_*`, `jwt_has_*`, and JWT error helpers | `signet/claims.validate_*`, `has_*`, `format_error`, `error_to_http_code` |
-| Signet JWT validation error constructors under `jwt.*` | Import constructors from `signet/claims` |
-| String scope arguments | Typed `signet/types.Scope`; decode strings at the boundary |
+| Root `jwt_validate_*`, `jwt_has_*`, and JWT error helpers | `signet_fluid/claims.validate_*`, `has_*`, `format_error`, `error_to_http_code` |
+| Signet JWT validation error constructors under `jwt.*` | Import constructors from `signet_fluid/claims` |
+| String scope arguments | Typed `signet_fluid/types.Scope`; decode strings at the boundary |
 | `rest.JsonTerm`, `json_term`, `json_term_to_dynamic` | `gleam/json.Json` and its constructors |
 | REST field lists and session map builders | Complete JSON values; call `json.to_string` when sending |
 | `rest.TreeEntryIn` tuples | `rest.TreeEntry` records |
