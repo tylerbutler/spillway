@@ -11,7 +11,7 @@ default = "git_only"
 [dependencies]
 gleam_stdlib = ">= 0.71.0 and < 2.0.0"
 gleam_json = ">= 3.0.0 and < 4.0.0"
-signet = { git = "https://github.com/tylerbutler/signet", ref = "main" }
+signet_fluid = { git = "https://github.com/tylerbutler/signet", ref = "main" }
 windsock = { git = "https://github.com/tylerbutler/windsock", ref = "main" }
 
 [dev-dependencies]

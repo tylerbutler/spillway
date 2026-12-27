@@ -3,7 +3,7 @@
 //// Import the domain modules directly:
 ////
 //// - `spillway/sequencing`: explicit document state and sequence assignment.
-//// - `spillway/validation` and `signet/claims`: typed protocol/claim checks.
+//// - `spillway/validation` and `signet_fluid/claims`: typed protocol/claim checks.
 //// - `spillway/signals`: v1/v2 decoding, routing, and JSON encoding.
 //// - `spillway/summary`, `spillway/nack`, `spillway/types`, and
 ////   `spillway/message`: protocol data and constructors.

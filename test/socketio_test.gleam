@@ -2,7 +2,7 @@ import gleam/dynamic
 import gleam/dynamic/decode
 import gleam/json
 import gleam/option.{None, Some}
-import signet/types as token
+import signet_fluid/types as token
 import spillway/connect_document
 import spillway/socketio
 import spillway/types

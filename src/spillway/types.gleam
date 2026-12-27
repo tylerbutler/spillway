@@ -2,9 +2,9 @@
 /// These types map directly to the protocol specification
 import gleam/dynamic/decode.{type Decoder}
 import gleam/option.{type Option}
-import signet/types as token
+import signet_fluid/types as token
 
-/// User identity — re-exported from signet (the shared token/identity domain).
+/// User identity — re-exported from signet_fluid (the shared token/identity domain).
 pub type User =
   token.User
 
@@ -122,11 +122,11 @@ pub type MessageOrigin {
   MessageOrigin(id: String, sequence_number: Int, minimum_sequence_number: Int)
 }
 
-/// JWT token claims — re-exported from signet (scopes are typed `List(Scope)`).
+/// JWT token claims — re-exported from signet_fluid (scopes are typed `List(Scope)`).
 pub type TokenClaims =
   token.TokenClaims
 
-/// Permission scopes — re-exported from signet (adds `SummaryRead`).
+/// Permission scopes — re-exported from signet_fluid (adds `SummaryRead`).
 pub type Scope =
   token.Scope
 

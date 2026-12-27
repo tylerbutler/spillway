@@ -8,8 +8,8 @@ import gleam/json.{type Json}
 import gleam/list
 import gleam/option.{None, Some}
 import protocol_fixtures
-import signet/claims as claim
-import signet/types as token
+import signet_fluid/claims as claim
+import signet_fluid/types as token
 import spillway/connect_document
 import spillway/message
 import spillway/nack
